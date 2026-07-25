@@ -6,20 +6,23 @@ const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
 
 window.tonConnectUI = tonConnectUI;
 
+tonConnectUI.onStatusChange(wallet => {
+
+    if (!wallet) {
+        return;
+    }
+
+    alert(wallet.account.address);
+
+});
+
 document.addEventListener("DOMContentLoaded", () => {
     const connectBtn = document.getElementById("connectBtn");
 
     connectBtn.addEventListener("click", async () => {
-        alert("Кнопка нажата");
-
-        try {
-            alert("Открываем TON Connect");
-
-            await tonConnectUI.openModal();
-
-            alert("Модальное окно закрыто");
-        } catch (e) {
-            alert("Ошибка: " + e.message);
-        }
-    });
+    try {
+        await tonConnectUI.openModal();
+    } catch (e) {
+        alert("Ошибка: " + e.message);
+    }
 });
