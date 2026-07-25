@@ -1,7 +1,9 @@
 from aiogram import types
 
 import database
+
 from pages.home import home_text, home_keyboard
+from keyboards.user import get_menu
 
 
 async def start(message: types.Message):
@@ -12,7 +14,13 @@ async def start(message: types.Message):
         message.from_user.username
     )
 
-    # Отправляем главную страницу
+    # Показываем клавиатуру с кнопкой открытия Mini App
+    await message.answer(
+        "🚀 Добро пожаловать в Matrix Wallet!",
+        reply_markup=get_menu(message.from_user.id)
+    )
+
+    # Отправляем красивое главное меню
     await message.answer(
         home_text(message.from_user.first_name),
         reply_markup=home_keyboard(),
