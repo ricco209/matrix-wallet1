@@ -27,3 +27,9 @@ async def tonconnect_manifest():
         "static/tonconnect-manifest.json",
         media_type="application/json"
     )
+@app.get("/api/status")
+async def api_status():
+    return {
+        "status": "ok",
+        "message": "Matrix Wallet API is running"
+    }
