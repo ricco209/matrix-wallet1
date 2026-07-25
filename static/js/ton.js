@@ -20,9 +20,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const connectBtn = document.getElementById("connectBtn");
 
     connectBtn.addEventListener("click", async () => {
-    try {
-        await tonConnectUI.openModal();
-    } catch (e) {
-        alert("Ошибка: " + e.message);
-    }
+        try {
+            await tonConnectUI.openModal();
+        } catch (e) {
+            alert("Ошибка: " + e.message);
+        }
+    });
 });
